@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b8a3e">
+<title>Học viện quản lý · BHX</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<style>
+  html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#0b8a3e}
+  #app{position:fixed;inset:0;width:100%;height:100%;height:100dvh;border:0;display:block;background:#f5f7f6}
+  #loading{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+    background:linear-gradient(135deg,#0a4d27,#0b8a3e 70%,#1aa34f);color:#fff;font:600 17px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;transition:opacity .35s;z-index:2}
+  #loading .ic{font-size:46px} #loading small{font-weight:400;opacity:.85;font-size:13px}
+  #loading .sp{width:34px;height:34px;border:3px solid rgba(255,255,255,.3);border-top-color:#ffc20e;border-radius:50%;animation:r 0.9s linear infinite}
+  @keyframes r{to{transform:rotate(360deg)}}
+  #loading.hide{opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="loading"><div class="ic">🎓</div><div>Học viện quản lý · BHX</div><div class="sp"></div><small>Bách hóa xanh · Phòng ĐT &amp; PTNNL</small></div>
+<iframe id="app" title="Học viện quản lý · BHX" allow="fullscreen; clipboard-read; clipboard-write; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+<script>
+  /* ====== LINK WEB APP (dạng https://script.google.com/macros/s/…/exec) ====== */
+  var APP_URL = 'https://script.google.com/macros/s/AKfycbyQ0hy_663HCXzQYg3i3l5-lii0TuNCiNtvUFxYKbhMLE-kGqo7c_g6vKXZKStw1mWL/exec';
+  /* ============================================================================= */
+  var f = document.getElementById('app'), q = location.search ? location.search.slice(1) : '';
+  f.src = APP_URL + (q ? (APP_URL.indexOf('?') >= 0 ? '&' : '?') + q : '');
+  if (q && history.replaceState) history.replaceState(null, '', location.pathname); // ẩn mã đăng nhập 1 lần khỏi thanh địa chỉ
+  function done(){ document.getElementById('loading').className = 'hide'; }
+  f.addEventListener('load', function(){ setTimeout(done, 600); });
+  setTimeout(done, 12000);
+</script>
+</body>
+</html>
